@@ -1,7 +1,7 @@
-const int irPin = 4;    // IR TRASMIT MORSE CODE TO 2nd BOT
+const int irPin = 4;    // IR TRASMIT MORSE CODE TO 2ND BOT
 const int ledPin = 2;  // NEW RED LED ON PIN 2 TO PHYSICALLY SEE CODE
 
-// Morse code alphabet
+// MORSE CODE ALPHABET
 const char* morse[] = {
   ".-",    // A
   "-...",  // B
