@@ -1,5 +1,5 @@
-const int irPin = 4;
-const int ledPin = 2;  // NEW: normal LED on pin 2 to see morese code
+const int irPin = 4;    // IR TRASMIT MORSE CODE TO 2nd BOT
+const int ledPin = 2;  // NEW RED LED ON PIN 2 TO PHYSICALLY SEE CODE
 
 // Morse code alphabet
 const char* morse[] = {
@@ -33,35 +33,35 @@ const char* morse[] = {
 
 void setup() {
   pinMode(irPin, OUTPUT);
-  pinMode(ledPin, OUTPUT);  // NEW: set up the normal LED
+  pinMode(ledPin, OUTPUT);  // PIN 2 RED LED
   Serial.begin(9600);
 }
 
 void loop() {
   if (Serial.available() == 0) {
-    return;  // Wait until someone types something
+    return;  // WAIT FOR SOMEONE TO TYPE TEXT
   }
 
-  char letter = Serial.read();  // Read one character
-  letter = toupper(letter);     // Change lowercase to uppercase
+  char letter = Serial.read();  // READ ONE CHARACTER
+  letter = toupper(letter);     // UPPERCASE ONLY
 
   if (letter == ' ') {
     Serial.print("/ ");
-    delay(800);  // Extra pause between words
+    delay(800);  // PAUSE BETWEEN WORDS TO READ MORSE EASIER
     return;
   }
 
   if (letter < 'A' || letter > 'Z') {
-    return;  // Skip numbers, punctuation, and the Enter key
+    return;  // IGNORE NUMBERS AND SPECIAL CHARACTERS
   }
 
-  String pattern = morse[letter - 'A'];  // Find this letter's Morse code
+  String pattern = morse[letter - 'A'];  // FIND MORSE CODE IN ALPHABET LIST
   Serial.print(pattern);
   Serial.print(" ");
 
   for (int i = 0; i < pattern.length(); i++) {
-    digitalWrite(ledPin, HIGH);  // NEW: turn on the normal LED
-    tone(irPin, 38000);          // Turn on the IR signal
+    digitalWrite(ledPin, HIGH);  // TURNS ON PIN2 LED
+    tone(irPin, 38000);          // TURNS ON PIN4 IR 
 
     if (pattern[i] == '.') {
       delay(200);  // Dot: short flash
@@ -69,10 +69,10 @@ void loop() {
       delay(600);  // Dash: long flash
     }
 
-    noTone(irPin);              // Turn off the IR signal
-    digitalWrite(ledPin, LOW);  // NEW: turn off the normal LED
-    delay(200);                 // Pause after each flash
+    noTone(irPin);              // TURN OFFIR IR
+    digitalWrite(ledPin, LOW);  // TURN OFF LED
+    delay(200);                 // PAUSE AFTER EACH BLINK
   }
 
-  delay(400);  // Extra pause between letters
+  delay(400);  // DELAY BETWEEN LETTERS
 }
