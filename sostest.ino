@@ -23,13 +23,15 @@ void loop() {
 }
 
 void dot() {
-  tone(4, 38000);                // Start sending IR
-  delay(200);                    // Keep sending for 200 milliseconds
-  noTone(4);                     // Stop sending IR
+  tone(4, 38000);  // Turn on the IR signal
+  delay(100);      // A dot lasts 100 milliseconds
+  noTone(4);       // Turn off the IR signal
+  delay(100);      // Pause after the dot
 }
 
 void dash() {
   tone(4, 38000);
-  delay(600);                    // A dash lasts three times as long
+  delay(300);      // A dash lasts three times as long as a dot
   noTone(4);
+  delay(100);      // Pause after the dash
 }
