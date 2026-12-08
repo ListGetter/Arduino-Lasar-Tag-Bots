@@ -39,10 +39,10 @@ void setup() {
 }
 
 void loop() {
- if (digitalRead(buttonPin) == LOW) {
+ if (digitalRead(buttonPin) == HIGH) {
    digitalWrite(ledPin, HIGH);  // BUTTON REDLED
    tone(irPin, 38000);          // IRLASER TURN ON
-   while (digitalRead(buttonPin) == LOW) { // BUTTON HELD DOWN
+   while (digitalRead(buttonPin) == HIGH) { // BUTTON HELD DOWN
        delay(1);                  // DELAY 1 MILLISECOND
    }                              // BUTTON RELEASE 
     noTone(irPin);               // STOP IR LASER 
