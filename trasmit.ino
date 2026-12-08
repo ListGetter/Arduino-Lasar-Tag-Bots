@@ -39,6 +39,17 @@ void setup() {
 }
 
 void loop() {
+ if (digitalRead(buttonPin) == LOW) {
+   digitalWrite(ledPin, HIGH);  // BUTTON REDLED
+   tone(irPin, 38000);          // IRLASER TURN ON
+   while (digitalRead(buttonPin) == LOW) { // BUTTON HELD DOWN
+       delay(1);                  // DELAY 1 MILLISECOND
+   }                              // BUTTON RELEASE 
+    noTone(irPin);               // STOP IR LASER 
+   digitalWrite(ledPin, LOW);   // RED LED OFF
+    return;
+ }                                // END OF BUTTON SECTION
+  
   if (Serial.available() == 0) {
     return;  // WAIT FOR SOMEONE TO TYPE TEXT
   }
