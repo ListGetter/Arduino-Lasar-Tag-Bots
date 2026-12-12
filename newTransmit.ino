@@ -1,5 +1,6 @@
 const int irPin = 4;    // IR TRASMIT MORSE CODE TO 2ND BOT
-const int ledPin = 2;  // NEW RED LED ON PIN 2 TO PHYSICALLY SEE CODE
+const int dotPin = 2;  // NEW RED LED ON PIN 2 TO PHYSICALLY SEE CODE
+const int dashPin = 5
 const int buttonPin = 3;  // PUSH BUTTON ON PIN 3 TO PRESS MORSE CODE
 
 // MORSE CODE ALPHABET
@@ -61,25 +62,28 @@ void loop() {
   Serial.print(" ");
 
   for (int i = 0; i < pattern.length(); i++) {
-    digitalWrite(ledPin, HIGH);  // TURNS ON PIN2 LED
-    tone(irPin, 38000);          // TURNS ON PIN4 IR 
 
     if (pattern[i] == '.') {
-      delay(200);  // Dot: short flash
+      tone(irPin, 38000); // TURNS ON PIN4 IR 
+      digitalWrite(dotPin, HIGH);  // TURNS ON PIN2 LED
+      delay(50);
+      noTone(irPin);  // Dot: short flash
+      delay(450); //additional 450 ms to get a total of 500ms 
+      digitalWrite(dotPin, LOW);  // TURNS OFF PIN2 LED
     } else {
-      for (int q = 0; q < 5; q++){// Dash: 5 fast flashes within 600 ms
+      digitalWrite(dashPin, HIGH); //Turns on dash pin, currently set to 5
+      for (int q = 0; q < 4; q++){// Dash: 4 fast flashes within 400 ms
         tone(irPin, 38000);
         delay(50);
         noTone(irPin); 
         delay(50);
       }  
-      delay(100)
+      delay(100); //additional 100ms to meet the 500ms quota
     }
 
-    noTone(irPin);              // TURN OFFIR IR
-    digitalWrite(ledPin, LOW);  // TURN OFF LED
-    delay(1400);                 // PAUSE AFTER EACH BLINK
+    noTone(irPin);// TURN OFF IR Just in case
+    delay(100);// PAUSE AFTER EACH BLINK each pulse lasts 600 ms
   }
 
-  delay(400);  // DELAY BETWEEN LETTERS
+  delay(1400);  // DELAY BETWEEN LETTERS each letter should be 1400 + 600 = 2000 ms
 }
