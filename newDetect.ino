@@ -42,13 +42,14 @@ String MtoA(String pattern) { //Morse to Alphabet conversion function
   }
   return "?"; //Not in dict
 }
-
 unsigned long lastsignalcomplete = 100000;
 unsigned long currenttime = 0;
 unsigned long pulsestarttime = 100000;
 int pulsecount = 0;
 unsigned long deltat = 0;
 String letter = "";
+bool daddychill = true;
+
 void setup()
 {
   pinMode(7, INPUT); //Sets 7 to input for IR sensor
@@ -96,12 +97,14 @@ void loop() // Main loop auto-repeats
     }
     digitalWrite(2, HIGH);
     pulsecount ++;
-    delay(20); //maybe necessary to not detect the same thing over and over, must be below 50 to detect dashes since pulses of a dash come 4 times every 50 ms
-      // delay wont interfere with millis command
+    // delay(20); //maybe necessary to not detect the same thing over and over, must be below 50 to detect dashes since pulses of a dash come 4 times every 50 ms
+    //   // delay wont interfere with millis command
+    daddychill = false;
   }
   else
   {
     digitalWrite(2, LOW);
+    daddychill = true;
   }
   
 } 
