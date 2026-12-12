@@ -74,9 +74,9 @@ void loop() {
       digitalWrite(dashPin, HIGH); //Turns on dash pin, currently set to 5
       for (int q = 0; q < 4; q++){// Dash: 4 fast flashes within 400 ms
         tone(irPin, 38000);
-        delay(50);
+        delay(15);
         noTone(irPin); 
-        delay(50);
+        delay(85);
       }  
       delay(100); //additional 100ms to meet the 500ms quota
     }
