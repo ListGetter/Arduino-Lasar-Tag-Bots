@@ -22,21 +22,28 @@ void loop() // Main loop auto-repeats
   deltat = currenttime - pulsestarttime; //time since pulse started
   int irSignal = digitalRead(7);
 
-  if (deltat > 550){ //If 550ms after the first pulse of the signal.
+  if (deltat > 1200 && letter != "") { //If the letter is populated with signals and its been over 1200 ms, reset the letter and print out the letter.
     
-    if (pulsecount > 3){// if 3 pulses within 500ms, its a dash
+    
+    
+    pulsecount = 0;
+    letter = ""
+  }
+  else if (deltat > 550){ //If 550ms after the first pulse of the signal.
+    
+    if (pulsecount >= 3){// if 3 pulses within 500ms, its a dash
       signal += "-";
     }
     else if (pulsecount > 0){// if its 1 or 2 pulses in total, count as a dot.
       signal += ".";
-    } 
-    else { //if no pulses were detected its nothing so move on.
-      
+    } //if no pulses then its nothing
+    pulsecount = 0;
     }
-  }
+
+  
 
 
-  if (irSignal == LOW && detat > 30) //IR signal detected
+  if (irSignal == LOW && deltat > 30) //IR signal detected
   {
     if (deltat > 550){ // if its been 550 ms since the last one then it must be a new letter
       pulsestarttime = currenttime; //its a new signal since each signal's pulses should end 500ms after the first one even for a dash
