@@ -35,7 +35,8 @@ const char* morse[] = {
 
 void setup() {
   pinMode(irPin, OUTPUT); // Pin 4 IR
-  pinMode(ledPin, OUTPUT);  // PIN 2 RED LED
+  pinMode(dotPin, OUTPUT);  // PIN 2 dot
+  pinMode(dashPin, OUTPUT);  // PIN 2 dash
   Serial.begin(9600);
 }
 
