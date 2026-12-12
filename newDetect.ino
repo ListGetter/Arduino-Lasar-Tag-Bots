@@ -88,23 +88,26 @@ void loop() // Main loop auto-repeats
     }
 
   
-
-
-  if (irSignal == LOW && deltat > 30) //IR signal detected
-  {
-    if (deltat > 550){ // if its been 550 ms since the last one then it must be a new letter
-      pulsestarttime = currenttime; //its a new signal since each signal's pulses should end 500ms after the first one even for a dash
+  if (irSignal == LOW) {//IR signal detected
+    if (daddychill && deltat > 30) //falling edge
+    {
+      if (deltat > 550){ // if its been 550 ms since the last one then it must be a new letter
+        pulsestarttime = currenttime; //its a new signal since each signal's pulses should end 500ms after the first one even for a dash
+      }
+      digitalWrite(2, HIGH);
+      pulsecount ++;
+      // delay(20); //maybe necessary to not detect the same thing over and over, must be below 50 to detect dashes since pulses of a dash come 4 times every 50 ms
+      //   // delay wont interfere with millis command
+      daddychill = false;
     }
-    digitalWrite(2, HIGH);
-    pulsecount ++;
-    // delay(20); //maybe necessary to not detect the same thing over and over, must be below 50 to detect dashes since pulses of a dash come 4 times every 50 ms
-    //   // delay wont interfere with millis command
-    daddychill = false;
+    
   }
   else
-  {
-    digitalWrite(2, LOW);
-    daddychill = true;
-  }
+    {
+      digitalWrite(2, LOW);
+      daddychill = true;
+    }
+
+  
   
 } 
