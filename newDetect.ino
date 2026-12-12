@@ -36,7 +36,7 @@ const char* morse[] = {
 
 String MtoA(String pattern) { //Morse to Alphabet conversion function
   for (int i = 0; i < 26; i++) {
-      if (morse[i] == pattern) {
+      if (pattern == morse[i]) {
           return String(char('A' + i));//so apperantly A = 65 for some reason so B - A returns 1 like the alphabet so you can use it to lookup in the dictionary.
       }
   }
