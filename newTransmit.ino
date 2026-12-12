@@ -1,6 +1,6 @@
 const int irPin = 4;    // IR TRASMIT MORSE CODE TO 2ND BOT
 const int dotPin = 2;  // NEW RED LED ON PIN 2 TO PHYSICALLY SEE CODE
-const int dashPin = 5
+const int dashPin = 5; // Pin for the dash (blue light?)
 const int buttonPin = 3;  // PUSH BUTTON ON PIN 3 TO PRESS MORSE CODE
 
 // MORSE CODE ALPHABET
@@ -79,6 +79,7 @@ void loop() {
         delay(85);
       }  
       delay(100); //additional 100ms to meet the 500ms quota
+      digitalWrite(dashPin, LOW); //Turn off dash pin
     }
 
     noTone(irPin);// TURN OFF IR Just in case
