@@ -48,8 +48,7 @@ unsigned long currenttime = 0;
 unsigned long pulsestarttime = 100000;
 int pulsecount = 0;
 unsigned long deltat = 0;
-string letter = "";
-string signalval = "";
+String letter = "";
 void setup()
 {
   pinMode(7, INPUT); //Sets 7 to input for IR sensor
@@ -79,10 +78,10 @@ void loop() // Main loop auto-repeats
   else if (deltat > 550){ //If 550ms after the first pulse of the signal.
     
     if (pulsecount >= 3){// if 3 pulses within 500ms, its a dash
-      signal += "-";
+      letter += "-";
     }
     else if (pulsecount > 0){// if its 1 or 2 pulses in total, count as a dot.
-      signal += ".";
+      letter += ".";
     } //if no pulses then its nothing
     pulsecount = 0;
     }
