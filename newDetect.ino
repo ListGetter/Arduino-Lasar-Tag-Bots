@@ -8,7 +8,8 @@ unsigned long currenttime = 0;
 unsigned long pulsestarttime = 100000;
 int pulsecount = 0;
 unsigned long deltat = 0;
-string letter = ""
+string letter = "";
+string signalval = "";
 void setup()
 {
   pinMode(7, INPUT); //Sets 7 to input for IR sensor
@@ -18,25 +19,32 @@ void setup()
 void loop() // Main loop auto-repeats
 {
   currenttime = millis();
-  deltat = currenttime - pulsestarttime;
+  deltat = currenttime - pulsestarttime; //time since pulse started
   int irSignal = digitalRead(7);
 
-  if (deltat > 1000 && letter != ""){ // Lock in a . or a - if no more letters detected
-    letter += lockedinsignalval
+  if (deltat > 550){ //If 550ms after the first pulse of the signal.
+    
+    if (pulsecount > 3){// if 3 pulses within 500ms, its a dash
+      signal += "-";
+    }
+    else if (pulsecount > 0){// if its 1 or 2 pulses in total, count as a dot.
+      signal += ".";
+    } 
+    else { //if no pulses were detected its nothing so move on.
+      
+    }
   }
 
 
-  if (irSignal == LOW) //IR signal detected
+  if (irSignal == LOW && detat > 30) //IR signal detected
   {
-    if (deltat > 550){ //If it just detected a signal 550ms after the first pulse of the signal.
-      pulsestarttime = currenttime //its a new signal since each signal's pulses should end 500ms after the first one even for a dash
-      digitalWrite(2, HIGH);
-    } 
-    else {
-      
+    if (deltat > 550){ // if its been 550 ms since the last one then it must be a new letter
+      pulsestarttime = currenttime; //its a new signal since each signal's pulses should end 500ms after the first one even for a dash
     }
+    digitalWrite(2, HIGH);
+    pulsecount ++;
     delay(20); //maybe necessary to not detect the same thing over and over, must be below 50 to detect dashes since pulses of a dash come 4 times every 50 ms
-      // Wont interfere with millis command
+      // delay wont interfere with millis command
   }
   else
   {
